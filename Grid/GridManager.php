@@ -20,7 +20,6 @@ use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Twig\Environment;
 
-
 class GridManager implements IteratorAggregate, Countable
 {
     protected $container;
@@ -37,9 +36,9 @@ class GridManager implements IteratorAggregate, Countable
 
     protected $massActionGrid = null;
 
-    const NO_GRID_EX_MSG = 'No grid has been added to the manager.';
+    public const NO_GRID_EX_MSG = 'No grid has been added to the manager.';
 
-    const SAME_GRID_HASH_EX_MSG = 'Some grids seem similar. Please set an Indentifier for your grids.';
+    public const SAME_GRID_HASH_EX_MSG = 'Some grids seem similar. Please set an Indentifier for your grids.';
 
     public function __construct($container, Environment $twig)
     {
@@ -48,7 +47,7 @@ class GridManager implements IteratorAggregate, Countable
         $this->grids = new SplObjectStorage();
     }
 
-    public function getIterator()
+    public function getIterator(): \Traversable
     {
         return $this->grids;
     }
@@ -212,7 +211,7 @@ class GridManager implements IteratorAggregate, Countable
 
             $response->setContent($content);
 
-            return $response;            
+            return $response;
         }
     }
 

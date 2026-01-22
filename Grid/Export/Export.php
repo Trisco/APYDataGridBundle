@@ -14,7 +14,6 @@ namespace APY\DataGridBundle\Grid\Export;
 
 use APY\DataGridBundle\Grid\Column\ArrayColumn;
 use APY\DataGridBundle\Grid\Grid;
-use Symfony\Component\DependencyInjection\ContainerAwareInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Twig\TemplateWrapper;
@@ -61,14 +60,13 @@ abstract class Export implements ExportInterface, ContainerAwareInterface
      *
      * @return \APY\DataGridBundle\Grid\Export\Export
      */
-    public function __construct( $title, $fileName = 'export', $params = [], $charset = 'UTF-8', $role = null)
+    public function __construct($title, $fileName = 'export', $params = [], $charset = 'UTF-8', $role = null)
     {
         $this->title = $title;
         $this->fileName = $fileName;
         $this->params = $params;
         $this->charset = $charset;
         $this->role = $role;
-        // $this->twig = $twig;
     }
 
     /**
@@ -82,14 +80,12 @@ abstract class Export implements ExportInterface, ContainerAwareInterface
     {
         $this->container = $container;
 
-        
-
         return $this;
     }
 
     public function setTwig(Environment $twig) 
     {
-        $this->twig=$twig;
+        $this->twig = $twig;
     }
     /**
      * gets the Container associated with this Controller.
